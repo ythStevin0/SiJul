@@ -420,13 +420,14 @@ class SplitGoldCtaButton extends StatelessWidget {
               constraints: BoxConstraints(minHeight: compact ? 54 : 50),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Flexible(
                     child: Padding(
                       padding: EdgeInsets.fromLTRB(
-                        compact ? 8 : 20,
+                        compact ? 16 : 20,
                         compact ? 6 : 8,
-                        compact ? 4 : 12,
+                        compact ? 6 : 12,
                         compact ? 6 : 8,
                       ),
                       child: Text(
@@ -444,7 +445,7 @@ class SplitGoldCtaButton extends StatelessWidget {
                   Container(
                     width: compact ? 36 : 44,
                     height: compact ? 36 : 44,
-                    margin: const EdgeInsets.only(right: 2),
+                    margin: EdgeInsets.only(right: compact ? 7 : 3),
                     decoration: BoxDecoration(
                       color: p.harvestGold,
                       shape: BoxShape.circle,
