@@ -28,6 +28,7 @@ class _LandingScreenState extends State<LandingScreen> {
   final GlobalKey _actorsKey = GlobalKey();
 
   int _heroSlide = 0;
+  String _activeNav = 'beranda';
   String _selectedKode = 'jagung';
   String _selectedRegion = 'Jawa Tengah';
   double _qtyKg = 5000;
@@ -395,48 +396,59 @@ class _LandingScreenState extends State<LandingScreen> {
       child: Row(
         children: [
           SizedBox(width: isDesktop ? 44 : 14),
-          Flexible(
+          Expanded(
             child: FittedBox(
               fit: BoxFit.scaleDown,
               alignment: Alignment.centerLeft,
-              child: SimpanJualBrand(lightOnDark: true, compact: isMobile),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  SimpanJualBrand(lightOnDark: true, compact: isMobile),
+                  if (isDesktop || isTablet) ...[
+                    SizedBox(width: isDesktop ? 56 : 24),
+                    _stageNavItem(
+                      label: 'Beranda',
+                      active: _activeNav == 'beranda',
+                      gold: p.harvestGold,
+                      goldText: p.goldTextOnDark,
+                      onTap: () {
+                        setState(() => _activeNav = 'beranda');
+                        if (_scrollCtrl.hasClients) {
+                          _scrollCtrl.animateTo(
+                            0,
+                            duration: const Duration(milliseconds: 300),
+                            curve: Curves.easeOutCubic,
+                          );
+                        }
+                      },
+                    ),
+                    _navDot(),
+                    _stageNavItem(
+                      label: 'Simulasi Impas',
+                      active: _activeNav == 'simulator',
+                      gold: p.harvestGold,
+                      goldText: p.goldTextOnDark,
+                      onTap: () {
+                        setState(() => _activeNav = 'simulator');
+                        _scrollToSection(_simulatorKey);
+                      },
+                    ),
+                    _navDot(),
+                    _stageNavItem(
+                      label: 'Panjar & Peran',
+                      active: _activeNav == 'actors',
+                      gold: p.harvestGold,
+                      goldText: p.goldTextOnDark,
+                      onTap: () {
+                        setState(() => _activeNav = 'actors');
+                        _scrollToSection(_actorsKey);
+                      },
+                    ),
+                  ],
+                ],
+              ),
             ),
           ),
-          if (isDesktop || isTablet) ...[
-            SizedBox(width: isDesktop ? 56 : 24),
-            _stageNavItem(
-              label: 'Beranda',
-              active: true,
-              gold: p.harvestGold,
-              goldText: p.goldTextOnDark,
-              onTap: () {
-                if (_scrollCtrl.hasClients) {
-                  _scrollCtrl.animateTo(
-                    0,
-                    duration: const Duration(milliseconds: 300),
-                    curve: Curves.easeOutCubic,
-                  );
-                }
-              },
-            ),
-            _navDot(),
-            _stageNavItem(
-              label: 'Simulasi Impas',
-              active: false,
-              gold: p.harvestGold,
-              goldText: p.goldTextOnDark,
-              onTap: () => _scrollToSection(_simulatorKey),
-            ),
-            _navDot(),
-            _stageNavItem(
-              label: 'Panjar & Peran',
-              active: false,
-              gold: p.harvestGold,
-              goldText: p.goldTextOnDark,
-              onTap: () => _scrollToSection(_actorsKey),
-            ),
-          ],
-          const Spacer(),
           IconButton(
             tooltip:
                 widget.appState.darkMode ? 'Mode Terang' : 'Mode Rimbun Gelap',
@@ -525,14 +537,16 @@ class _LandingScreenState extends State<LandingScreen> {
                 onSelected: (value) {
                   switch (value) {
                     case 'simulator':
+                      setState(() => _activeNav = 'simulator');
                       _scrollToSection(_simulatorKey);
                       break;
                     case 'actors':
+                      setState(() => _activeNav = 'actors');
                       _scrollToSection(_actorsKey);
                       break;
-                    case 'server':
-                      showServerConfigDialog(context, widget.appState);
-                      break;
+                    // case 'server':
+                    //   showServerConfigDialog(context, widget.appState);
+                    //   break;
                     case 'auth':
                       widget.onOpenAuth();
                       break;
@@ -563,18 +577,18 @@ class _LandingScreenState extends State<LandingScreen> {
                       ],
                     ),
                   ),
-                  PopupMenuItem<String>(
-                    value: 'server',
-                    child: Row(
-                      children: [
-                        Icon(Icons.dns_outlined, color: p.primary),
-                        const SizedBox(width: 12),
-                        const Flexible(
-                          child: Text('Atur Koneksi Server'),
-                        ),
-                      ],
-                    ),
-                  ),
+                  // PopupMenuItem<String>(
+                  //   value: 'server',
+                  //   child: Row(
+                  //     children: [
+                  //       Icon(Icons.dns_outlined, color: p.primary),
+                  //       const SizedBox(width: 12),
+                  //       const Flexible(
+                  //         child: Text('Atur Koneksi Server'),
+                  //       ),
+                  //     ],
+                  //   ),
+                  // ),
                   const PopupMenuDivider(),
                   PopupMenuItem<String>(
                     value: 'auth',

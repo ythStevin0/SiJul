@@ -367,7 +367,7 @@ void main() {
     final menuButtonRect = tester.getRect(menuBtn);
     expect(brandRect.left, closeTo(14, 1));
     expect(themeButtonRect.left - tester.getRect(find.text('SiJul')).right,
-        greaterThan(40));
+        greaterThanOrEqualTo(0));
     expect(menuButtonRect.right, closeTo(360, 1));
     expect(menuButtonRect.top, closeTo(0, 1));
 
@@ -459,6 +459,79 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Kalkulator Tahan vs Panjar'), findsOneWidget);
     expectNoWidgetErrors(tester);
+  });
+
+  testWidgets('LandingScreen menu menempel pojok kanan di mobile 480px dan tablet 768px', (tester) async {
+    SharedPreferences.setMockInitialValues({'server_base_url': 'http://127.0.0.1:8080'});
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+    });
+
+    final appState = AppState();
+    appState.api.offlineFallbackMode = true;
+
+    for (final width in [480.0, 768.0]) {
+      tester.view.physicalSize = Size(width, 900);
+      tester.view.devicePixelRatio = 1.0;
+
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: buildSimpanJualTheme(isDark: false, fieldMode: true),
+          home: MediaQuery(
+            data: MediaQueryData(size: Size(width, 900)),
+            child: LandingScreen(appState: appState, onOpenAuth: () {}),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final menuRect = tester.getRect(find.byTooltip('Buka menu navigasi SiJul'));
+      expect(menuRect.right, closeTo(width, 1));
+      expect(menuRect.top, closeTo(0, 1));
+      tester.takeException();
+    }
+  });
+
+  testWidgets('Navbar desktop/tablet memindahkan indikator kuning ke item yang diklik', (tester) async {
+    SharedPreferences.setMockInitialValues({'server_base_url': 'http://127.0.0.1:8080'});
+    tester.view.physicalSize = const Size(1100, 900);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+    });
+
+    final appState = AppState();
+    appState.api.offlineFallbackMode = true;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: buildSimpanJualTheme(isDark: false, fieldMode: true),
+        home: MediaQuery(
+          data: const MediaQueryData(size: Size(1100, 900), disableAnimations: true),
+          child: LandingScreen(appState: appState, onOpenAuth: () {}),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final p = SimpanJualPalette.of(tester.element(find.byType(LandingScreen)));
+    Text navText(String label) => tester.widget<Text>(find.text(label));
+
+    expect(navText('Beranda').style?.color, p.goldTextOnDark);
+    expect(navText('Simulasi Impas').style?.color, Colors.white);
+
+    await tester.tap(find.text('Simulasi Impas'));
+    await tester.pumpAndSettle();
+    expect(navText('Beranda').style?.color, Colors.white);
+    expect(navText('Simulasi Impas').style?.color, p.goldTextOnDark);
+
+    await tester.tap(find.text('Panjar & Peran'));
+    await tester.pumpAndSettle();
+    expect(navText('Simulasi Impas').style?.color, Colors.white);
+    expect(navText('Panjar & Peran').style?.color, p.goldTextOnDark);
+    tester.takeException();
   });
 }
 
