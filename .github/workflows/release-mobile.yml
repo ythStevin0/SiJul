@@ -40,10 +40,10 @@ jobs:
           flutter analyze --fatal-infos --fatal-warnings
           flutter test
 
-      - name: Build Android Release APK (sijul.web.id)
+      - name: Build Android Release APK
         working-directory: mobile
         run: |
-          flutter build apk --release --dart-define=API_BASE_URL=https://sijul.web.id
+          flutter build apk --release
           cp build/app/outputs/flutter-apk/app-release.apk build/app/outputs/flutter-apk/sijul-mobile-release.apk
 
       - name: Publish APK to GitHub Release
