@@ -1,0 +1,29 @@
+{
+  "name": "SiJul (SimpanJual) — Smart Agricultural Platform",
+  "short_name": "SiJul",
+  "description": "Platform agrikultur cerdas untuk optimalisasi penyimpanan gudang SRG, lot kolektif poktan, dan pemasaran hasil panen padi dan jagung.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "lang": "id",
+  "background_color": "#f8faf8",
+  "theme_color": "#14532d",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
